@@ -67,7 +67,7 @@ def clean_and_fill_content_rating(df: pd.DataFrame) -> pd.DataFrame:
 
     # Replace specific text value
     df_cleaned['content_rating'] = df_cleaned['content_rating'].replace(
-        'Not Rated', 'Unrated'
+        'Not Rated', 'unrated'
     )
 
     # Fill missing values
@@ -100,7 +100,7 @@ def clean_release_year(df: pd.DataFrame) -> pd.DataFrame:
 def clean_income(df: pd.DataFrame) -> pd.DataFrame:
     """
     Problem 5:
-    .
+    . 
     """
     df_out = df.copy()
 
@@ -110,13 +110,14 @@ def clean_income(df: pd.DataFrame) -> pd.DataFrame:
     # Remove everything that is not a digit
     income_series = income_series.str.replace(r"[^\d]", "", regex=True)
 
-    # Convert to numeric (bad values -> NaN)
+    # Convert to numeric 
     income_series = pd.to_numeric(income_series, errors="coerce")
 
     # Convert to nullable integer type
     df_out["income"] = income_series.astype("Int64")
 
     return df_out
+
 
     
 
