@@ -3,9 +3,14 @@ import pandas as pd
 
 
 def create_data():
+
     np.random.seed(10)
-    word_file = "/usr/share/dict/words"
-    WORDS = open(word_file).read().splitlines()
+
+    WORDS = [
+    "Alice","Bob","Charlie","David","Emma","Frank","Grace","Hannah",
+    "Ian","Jack","Karen","Liam","Mia","Noah","Olivia","Paul","Quinn",
+    "Ryan","Sophia","Tom","Uma","Victor","Will","Xavier","Yara","Zane"
+    ]
     customers = pd.DataFrame({"customer_id": np.arange(1,11), 
                             "customer_age": np.random.uniform(0, 12*3, 10),
                             "customer_name": [WORDS[i] for i in np.random.randint(1, len(WORDS), 10)]})
